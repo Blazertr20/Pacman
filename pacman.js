@@ -57,6 +57,7 @@ let score = 0;
 let lives = 3;
 let gameOver = false;
 let gameOvertime = 0 
+let gameStarttime = 0
 const Gameoverscreentime = 8000; //game over screen time
 
 
@@ -77,7 +78,7 @@ for (let ghost of ghosts.values()) {
     ghost.updateDirection(newDirection);
 
 }
-
+ gameStarttime = Date.now();
    update();
    document.addEventListener("keyup", movePacman);
 
@@ -169,6 +170,26 @@ function update(){
 
 }
 
+
+function restartGame(){
+    loadMap();
+    // re-roll ghost directions WITHOUT moving them (reset() already did that)
+    for (let ghost of ghosts.values()){
+        const newDirection = direction[Math.floor(Math.random()*4)];
+        ghost.direction = newDirection;
+        ghost.updateVelocity();   // set velocity, don't move yet
+    }
+    pacman.velocityX = 0;
+    pacman.velocityY = 0;
+    pacman.direction = 'R';
+    pacman.image = pacmanRightImage;
+    lives = 3;
+    score = 0;
+    gameOver = false;
+    gameStarttime = Date.now();
+}
+
+
 function draw(){
 
     context.clearRect(0, 0, board.width, board.height); 
@@ -217,6 +238,14 @@ function drawgameOver(){// dim the map
         context.font = "28px sans-serif";
         context.fillText("Score: " + score, boardWidth/2, boardHeight/2 - 10);
 
+        //total playtime
+        const playtimeMs = gameOvertime - gameStarttime;
+        context.fillStyle = "#66ddff";
+        context.font = "24px sans-serif";
+        context.fillText("Playtime " + formatTime(playtimeMs), boardWidth/2, boardHeight/2 + 10);
+        
+
+
         const elapsed = Date.now() - gameOvertime
         const remaining = Math.ceil((Gameoverscreentime - elapsed)/1000);
 
@@ -253,7 +282,13 @@ function collision (a,b){
            a.y + a.height > b.y;
 
 }
-                                        
+    
+function formatTime(ms){
+    const totalSeconds =Math.floor(ms/ 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return minutes + "m " + String(seconds).padStart(2, "0") + "s";
+}
 
   
 function resetPositions(){
@@ -332,15 +367,11 @@ if (foods.size== 0){
 
 function movePacman(e) {
     if (gameOver){
-        if (Date.now() - gameOvertime < Gameoverscreentime)
-         return;
-            
-        loadMap();
-        resetPositions();
-        lives = 3;
-        score = 0;
-        gameOver = false;
-        return;
+        if (Date.now() - gameOvertime < Gameoverscreentime){
+              return;
+        }
+       restartGame();
+       return;
     }
     
     if (e.code == "ArrowUp"|| e.code == "KeyW"){
@@ -438,3 +469,4 @@ constructor(image, x, y, width, height){
 
 
 }
+
