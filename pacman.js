@@ -9,14 +9,14 @@ const boardHeight = rowCount * tileSize;
 let context;
 
 //images
-let blueGhostImage;
-let orangeGhostImage;
-let pinkGhostImage;
-let redGhostImage;
-let pacmanUpImage;
-let pacmanDownImage;
-let pacmanLeftImage;
-let pacmanRightImage;
+let blueghostImage;
+let orangeghostImage;
+let pinkghostImage;
+let redghostImage;
+let pacmanupImage;
+let pacmandownImage;
+let pacmanleftImage;
+let pacmanrightImage;
 let wallImage;
 
 //X = wall, O = skip, P = pac man, ' ' = food
@@ -81,23 +81,23 @@ function loadImages(){
     wallImage = new Image();
     wallImage.src = "./wall.png";
 
-    blueGhostImage = new Image();
-    blueGhostImage.src = "./blueGhost.png";
-    orangeGhostImage = new Image();
-    orangeGhostImage.src = "./orangeghost.png";
-    pinkGhostImage = new Image();
-    pinkGhostImage.src = "./pinkghost.png";
-    redGhostImage = new Image();
-    redGhostImage.src = "./redghost.png";
+    blueghostImage = new Image();
+    blueghostImage.src = "./blueghost.png";
+    orangeghostImage = new Image();
+    orangeghostImage.src = "./orangeghost.png";
+    pinkghostImage = new Image();
+    pinkghostImage.src = "./pinkghost.png";
+    redghostImage = new Image();
+    redghostImage.src = "./redghost.png";
 
-    pacmanUpImage = new Image();
-    pacmanUpImage.src = "./pacmanup.png";
-    pacmanDownImage = new Image();
-    pacmanDownImage.src = "./pacmandown.png";
-    pacmanLeftImage = new Image();
-    pacmanLeftImage.src = "./pacmanleft.png";
-    pacmanRightImage = new Image();
-    pacmanRightImage.src = "./pacmanright.png";
+    pacmanupImage = new Image();
+    pacmanupImage.src = "./pacmanup.png";
+    pacmandownImage = new Image();
+    pacmandownImage.src = "./pacmandown.png";
+    pacmanleftImage = new Image();
+    pacmanleftImage.src = "./pacmanleft.png";
+    pacmanrightImage = new Image();
+    pacmanrightImage.src = "./pacmanright.png";
 }
 
 function loadMap() {
@@ -118,23 +118,23 @@ function loadMap() {
                 walls.add(wall);
             }
             else if (tileMapChar == 'o') {// orange ghost
-                const ghost = new Block(orangeGhostImage, x, y, tileSize, tileSize);
+                const ghost = new Block(orangeghostImage, x, y, tileSize, tileSize);
                 ghosts.add(ghost);
             }
             else if (tileMapChar == 'b') {// blue ghost
-                const ghost = new Block(blueGhostImage, x, y, tileSize, tileSize);
+                const ghost = new Block(blueghostImage, x, y, tileSize, tileSize);
                 ghosts.add(ghost);
             }
             else if (tileMapChar == 'p') {//pink ghost
-                const ghost = new Block(pinkGhostImage, x, y, tileSize, tileSize);
+                const ghost = new Block(pinkghostImage, x, y, tileSize, tileSize);
                 ghosts.add(ghost);
             }
             else if (tileMapChar == 'r') {// red ghost 
-                const ghost = new Block(redGhostImage, x, y, tileSize, tileSize);
+                const ghost = new Block(redghostImage, x, y, tileSize, tileSize);
                 ghosts.add(ghost);
             }
             else if (tileMapChar == 'P') {//pacman
-                pacman = new Block(pacmanRightImage, x, y, tileSize, tileSize);
+                pacman = new Block(pacmanrightImage, x, y, tileSize, tileSize);
             }
             else if (tileMapChar == ' ') {// empty spaces are food
                 const food = new Block(null, x + 14, y + 14, 4, 4);
@@ -330,15 +330,15 @@ function movePacman(e) {
 
     //update pacman image 
     if (pacman.direction == 'U'){
-        pacman.image = pacmanUpImage;
+        pacman.image = pacmanupImage;
     }else if (pacman.direction == 'D'){
-        pacman.image = pacmanDownImage;
+        pacman.image = pacmandownImage;
     }
     else if (pacman.direction == 'R'){
-        pacman.image = pacmanRightImage;
+        pacman.image = pacmanrightImage;
     }
     else if (pacman.direction == 'L'){
-        pacman.image = pacmanLeftImage;
+        pacman.image = pacmanleftImage;
     }
 }
 
