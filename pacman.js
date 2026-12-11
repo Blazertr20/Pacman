@@ -82,7 +82,7 @@ function loadImages(){
     wallImage.src = "./wall.png";
 
     blueGhostImage = new Image();
-    blueGhostImage.src = "./blueghost.png";
+    blueGhostImage.src = "./blueGhost.png";
     orangeGhostImage = new Image();
     orangeGhostImage.src = "./orangeghost.png";
     pinkGhostImage = new Image();
